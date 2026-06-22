@@ -1,24 +1,28 @@
-import { useState } from "react";
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import Home from './pages/Home'
+import About from './pages/About'
+import Projects from './pages/Projects'
 
-function Counter() {
-  const [count, setCount] = useState(0)
-
+function Navbar() {
   return (
-    <div>
-      <h2>Count: {count}</h2>
-      <button onClick={() => setCount(count + 1)}>Add 1</button>
-      <button onClick={() => setCount(count - 1)}>Minus 1</button>
-      <button onClick={() => setCount(0)}>Reset</button>
-    </div>
+    <nav>
+      <Link to="/">Home</Link>
+      <Link to="/about">About</Link>
+      <Link to="/projects">Projects</Link>
+    </nav>
   )
 }
 
 function App() {
   return (
-    <div>
-      <h1> My React App</h1>
-      <Counter />
-    </div>
+    <BrowserRouter>
+    <Navbar />
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/about" element={<About />} />
+      <Route path="/projects" element={<Projects />} />
+    </Routes>
+    </BrowserRouter>
   )
 }
 export default App
