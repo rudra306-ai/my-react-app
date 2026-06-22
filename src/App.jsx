@@ -1,0 +1,24 @@
+import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0)
+
+  return (
+    <div>
+      <h2>Count: {count}</h2>
+      <button onClick={() => setCount(count + 1)}>Add 1</button>
+      <button onClick={() => setCount(count - 1)}>Minus 1</button>
+      <button onClick={() => setCount(0)}>Reset</button>
+    </div>
+  )
+}
+
+function App() {
+  return (
+    <div>
+      <h1> My React App</h1>
+      <Counter />
+    </div>
+  )
+}
+export default App
